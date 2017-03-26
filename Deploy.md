@@ -5,7 +5,7 @@ Ubuntu 16.04 with NGINX, MySQL and Node
 
 ### Install stuff
 
-#### Update package manger
+#### Update package manager
 `sudo apt update`
 
 #### Install dependencies and php extensions
