@@ -5,6 +5,9 @@ Ubuntu 16.04 with NGINX, MySQL and Node
 
 Follow Step 1, Step 2 and Step 3 from https://www.digitalocean.com/community/tutorials/how-to-deploy-a-symfony-application-to-production-on-ubuntu-14-04
 
+### Install PHP extensions
+`sudo apt install php7.0-gd php7.0-mbstring php7.0-dom php7.0-fpm`
+
 ### Set Folder Permissions
 #### First make sure all folders exists:
 ```
