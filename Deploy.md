@@ -63,7 +63,7 @@ sudo setfacl -dR -m u:www-data:rwX app/cache app/logs www/images signatures
 Install PHP-FPM
 `sudo apt-get install php7.0-fpm`
 
-Follow Step 6 from https://www.digitalocean.com/community/tutorials/how-to-deploy-a-symfony-application-to-production-on-ubuntu-14-04#step-6-—-setting-up-the-web-server
+Follow Step 6 from (but change all php5 stuff with php7) https://www.digitalocean.com/community/tutorials/how-to-deploy-a-symfony-application-to-production-on-ubuntu-14-04#step-6-—-setting-up-the-web-server
 
 Nginx config: [Nginx-config](https://github.com/vektorprogrammet/vektorprogrammet/wiki/Nginx-Config)
 
