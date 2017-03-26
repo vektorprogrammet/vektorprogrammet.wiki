@@ -3,10 +3,20 @@
 ### Prerequisites
 Ubuntu 16.04 with NGINX, MySQL and Node
 
-Follow Step 1, Step 2 and Step 3 from https://www.digitalocean.com/community/tutorials/how-to-deploy-a-symfony-application-to-production-on-ubuntu-14-04
+### Install stuff
 
-### Install PHP extensions
-`sudo apt install php7.0-gd php7.0-mbstring php7.0-dom php7.0-fpm`
+#### Update package manger
+`sudo apt update`
+
+#### Install dependencies and php extensions
+`curl -sL https://deb.nodesource.com/setup_6.x | sudo -E bash -`
+
+`sudo apt install -y php7.0-gd php7.0-mbstring php7.0-dom php7.0-fpm php7.0-cli php7.0-curl acl git nodejs build-essential`
+
+Follow Step 2 from https://www.digitalocean.com/community/tutorials/how-to-deploy-a-symfony-application-to-production-on-ubuntu-14-04
+
+### Clone the git repository
+`git clone https://github.com/vektorprogrammet/vektorprogrammet.git /var/www/vektorprogrammet`
 
 ### Set Folder Permissions
 #### First make sure all folders exists:
@@ -15,7 +25,7 @@ cd /var/www/vektorprogrammet
 mkdir signatures app/cache app/logs www/images
 ```
 
-#### Give the webserver read, write and execute persmissions:
+#### Give the webserver read, write and execute permissions:
 
 ```
 cd /var/www/vektorprogrammet
@@ -24,7 +34,7 @@ sudo setfacl -dR -m u:www-data:rwX app/cache app/logs www/images signatures
 ```
 
 ### Setting Up the Application
-#### 1. Make sure a new (empty) database has been created and is configured correctly in app/config/parameters.yml
+#### 1. Make sure a new (empty) database table has been created
 
 #### 2. Set environment to production
 `export SYMFONY_ENV=prod`
