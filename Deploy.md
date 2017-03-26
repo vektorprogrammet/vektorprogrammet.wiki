@@ -60,8 +60,6 @@ sudo setfacl -dR -m u:www-data:rwX app/cache app/logs www/images signatures
 `php app/console cache:clear --env=prod --no-debug`
 
 ### Setting Up the Web Server
-Install PHP-FPM
-`sudo apt-get install php7.0-fpm`
 
 Follow Step 6 from (but change all php5 stuff with php7) https://www.digitalocean.com/community/tutorials/how-to-deploy-a-symfony-application-to-production-on-ubuntu-14-04#step-6-—-setting-up-the-web-server
 
