@@ -29,8 +29,8 @@ mkdir signatures app/cache app/logs www/images
 
 ```
 cd /var/www/vektorprogrammet
-sudo setfacl -R -m u:www-data:rwX app/cache app/logs www/images signatures
-sudo setfacl -dR -m u:www-data:rwX app/cache app/logs www/images signatures
+sudo setfacl -R -m u:www-data:rwX app/cache app/logs www/images www/media signatures
+sudo setfacl -dR -m u:www-data:rwX app/cache app/logs www/images www/media signatures
 ```
 
 ### Setting Up the Application
