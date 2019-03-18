@@ -14,9 +14,8 @@ sudo apt upgrade
 #### Install dependencies and php extensions
 ```bash
 curl -sL https://deb.nodesource.com/setup_11.x | sudo -E bash -
+sudo apt install -y php7.2-gd php7.2-mbstring php7.2-dom php7.2-fpm php7.2-cli php7.2-curl acl git nodejs build-essential
 ```
-
-`sudo apt install -y php7.2-gd php7.2-mbstring php7.2-dom php7.2-fpm php7.2-cli php7.2-curl acl git nodejs build-essential`
 
 Follow Step 2 from https://www.digitalocean.com/community/tutorials/how-to-deploy-a-symfony-application-to-production-on-ubuntu-14-04
 
