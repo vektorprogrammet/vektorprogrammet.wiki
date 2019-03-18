@@ -14,13 +14,10 @@ sudo apt upgrade
 #### Install dependencies and php extensions
 ```bash
 curl -sL https://deb.nodesource.com/setup_11.x | sudo -E bash -
-sudo apt install -y php7.2-gd php7.2-mbstring php7.2-dom php7.2-fpm php7.2-cli php7.2-curl acl git nodejs build-essential
+sudo apt install -y php7.2-gd php7.2-mbstring php7.2-dom php7.2-fpm php7.2-cli php7.2-curl acl git nodejs build-essential mysql-server mysql-client nginx
 ```
 
-#### Install and configure MySQL server and client
-```bash
-sudo apt install -y mysql-server mysql-server
-```
+#### Configure MySQL
 Edit the file /etc/mysql/my.conf and add the following lines at the bottom
 ```
 [client]
