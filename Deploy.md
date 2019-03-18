@@ -6,13 +6,15 @@ Ubuntu 16.04 with NGINX, MySQL and Node
 ### Install stuff
 
 #### Update package manager
-```
+```bash
 sudo apt update
 sudo apt upgrade
 ```
 
 #### Install dependencies and php extensions
-`curl -sL https://deb.nodesource.com/setup_6.x | sudo -E bash -`
+```bash
+curl -sL https://deb.nodesource.com/setup_11.x | sudo -E bash -
+```
 
 `sudo apt install -y php7.0-gd php7.0-mbstring php7.0-dom php7.0-fpm php7.0-cli php7.0-curl acl git nodejs build-essential`
 
