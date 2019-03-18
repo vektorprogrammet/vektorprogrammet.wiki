@@ -43,6 +43,7 @@ mysql> create database vektorprogrammet;
 mysql> use vektorprogrammet;
 mysql> grant all privileges on vektorprogrammet.* to 'vektorprogrammet'@'%' with grant option;
 ```
+Note, this will set the password for the `vektorprogrammet` user to `password`. In a real prod setting, use a better password than this.
 
 #### Old steps:
 Follow Step 2 from https://www.digitalocean.com/community/tutorials/how-to-deploy-a-symfony-application-to-production-on-ubuntu-14-04
@@ -76,6 +77,25 @@ sudo setfacl -dR -m u:www-data:rwX app/cache app/logs www/images www/media signa
 
 #### 4. Install project dependencies and configure database and mail server
 `SYMFONY_ENV=prod php composer.phar install --no-dev --optimize-autoloader`
+Use the following configuration to set up the database properly:
+```
+database_driver: pdo_mysql
+database_host: localhost
+database_port: 3306
+database_name: vektorprogrammet
+database_user: vektorprogrammet
+database_password: password
+database_path: null
+```
+The installer will prompt you for the rest of the parameters of course. Tokens, secrets and passwords etc are of course required in a real production setting, but we have only shown the database parts here. FAILS WITH `Unsupported Sentry DSN scheme: <not set>` :(
+
+If the install crashes due to low memory you should create a swap file. This can be done with the following commands:
+```bash
+fallocate -l 4G /swapfile
+chmod 600 /swapfile
+mkswap /swapfile
+swapon /swapfile
+```
 
 (If composer times out increase the timeout duration: `export COMPOSER_PROCESS_TIMEOUT=3600`)
 
