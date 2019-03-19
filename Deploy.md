@@ -100,6 +100,9 @@ Replace the contents of `etc/nginx/sites-available/default` with the config foun
 ### Done!
 The website should now be running.
 
+### Going further
+* [Set up HTTPS with letsencrypt and certbot](https://github.com/vektorprogrammet/vektorprogrammet/wiki/HTTPS-setup)
+
 ### Problems?
 See http://symfony.com/doc/current/deployment/tools.html
 
