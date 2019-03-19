@@ -2,7 +2,7 @@
 ```
 server {
     server_name vektorprogrammet.no your_server_ip;
-    root /var/www/vektorprogrammet/www;
+    root /var/www/vektorprogrammet/web;
 
     location / {
         # try to serve file directly, fallback to app.php
