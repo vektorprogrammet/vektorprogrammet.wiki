@@ -1,17 +1,17 @@
 # Deploy instructions (Ubuntu, NGINX, PHP, MySQL)
 
 ### Prerequisites
-Ubuntu 16.04 with NGINX, MySQL and Node
+Ubuntu 16.04 or 18.04
 
 ### Install stuff
 
-#### Update package manager
+#### Update packages
 ```bash
-sudo apt update
-sudo apt upgrade
+apt update && apt upgrade
 ```
 
-#### Install dependencies and php extensions
+#### Install dependencies
+php (with extensions), git, node, mysql, nginx + some other deps
 ```bash
 curl -sL https://deb.nodesource.com/setup_11.x | sudo -E bash -
 sudo apt install -y php7.2-gd php7.2-mbstring php7.2-dom php7.2-fpm php7.2-cli php7.2-curl acl git nodejs build-essential unzip mysql-server mysql-client nginx
@@ -45,38 +45,16 @@ mysql> grant all privileges on vektorprogrammet.* to 'vektorprogrammet'@'%' with
 ```
 Note, this will set the password for the `vektorprogrammet` user to `password`. In a real prod setting, use a better password than this.
 
-#### Old steps:
-Follow Step 2 from https://www.digitalocean.com/community/tutorials/how-to-deploy-a-symfony-application-to-production-on-ubuntu-14-04
-
 ### Clone the git repository
 `git clone https://github.com/vektorprogrammet/vektorprogrammet.git /var/www/vektorprogrammet`
 
-### Set Folder Permissions
-#### First make sure all folders exists:
-```
-cd /var/www/vektorprogrammet
-mkdir signatures app/cache app/logs www/images
-```
-
-#### Give the webserver read, write and execute permissions:
-
-```
-cd /var/www/vektorprogrammet
-sudo setfacl -R -m u:www-data:rwX app/cache app/logs www/images www/media signatures
-sudo setfacl -dR -m u:www-data:rwX app/cache app/logs www/images www/media signatures
-```
-
-### Setting Up the Application
-#### 1. Make sure a new (empty) database table has been created
-
-#### 2. Set environment to production
-`export SYMFONY_ENV=prod`
-
-#### 3. Go to project directory
+### Set Up the Application
+#### 1. Go to project directory
 `cd /var/www/vektorprogrammet`
 
-#### 4. Install project dependencies and configure database and mail server
+#### 2. Install project dependencies and configure database and mail server
 `SYMFONY_ENV=prod php composer.phar install --no-dev --optimize-autoloader`
+
 Use the following configuration to set up the database properly:
 ```
 database_driver: pdo_mysql
@@ -98,27 +76,27 @@ swapon /swapfile
 ```
 Finally, if composer times out, increase the timeout duration: `export COMPOSER_PROCESS_TIMEOUT=3600`
 
-#### 5. Create the database schema
-`php app/console doctrine:schema:create --env=prod`
+#### 3. Create the database schema
+`php bin/console doctrine:schema:create --env=prod`
 
-#### 6. Install node dependencies
+#### 4. Install node dependencies
 `npm install`
 
-#### 7. Build static files
+#### 5. Build static files
 `npm run build:prod`
 
-#### 8. Clear cache
-`php app/console cache:clear --env=prod --no-debug`
+#### 6. Clear cache
+`php bin/console cache:clear --env=prod --no-debug`
 
-### Setting Up the Web Server
+#### 7. Transfer ownership to webserver user
+`sudo chown www-data:www-data .`
 
-Follow Step 6 from (but change all php5 stuff with php7) https://www.digitalocean.com/community/tutorials/how-to-deploy-a-symfony-application-to-production-on-ubuntu-14-04#step-6-—-setting-up-the-web-server
+### Configure nginx
+Replace the contents of `etc/nginx/sites-available/default` with the config found [here](https://github.com/vektorprogrammet/vektorprogrammet/wiki/Nginx-Config-HTTP). Afterwards, restart nginx:
 
-Nginx config: [Nginx-config](https://github.com/vektorprogrammet/vektorprogrammet/wiki/Nginx-Config)
+`sudo service nginx restart`
 
-Restart webserver: `sudo service nginx restart`
-
-### Done
+### Done!
 The website should now be running.
 
 ### Problems?
