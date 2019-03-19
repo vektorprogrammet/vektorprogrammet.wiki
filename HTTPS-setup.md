@@ -38,4 +38,4 @@ If this is your first time editing the crontab, you'll be prompted for your favo
 ```
 5 * * * * crontab renew
 ```
-This will run `crontab renew` every hour at 05 minutes. Don't worry about spamming letsencrypt though, as it won't actually go through with the renewal process unless your domain is due for renewal.
+This will run `crontab renew` every hour at 05 minutes. Don't worry about spamming letsencrypt though, as it won't actually go through with the renewal process unless your domain is due for renewal. If you're unsure if the cron job is working, you can check the letsencrypt logfile in `/var/log/letsencrypt/letsencrypt.log` as certbot renew logs its output there during renewal.
