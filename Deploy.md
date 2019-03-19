@@ -87,17 +87,16 @@ database_user: vektorprogrammet
 database_password: password
 database_path: null
 ```
-The installer will prompt you for the rest of the parameters of course. Tokens, secrets and passwords etc are of course required in a real production setting, but we have only shown the database parts here. FAILS WITH `Unsupported Sentry DSN scheme: <not set>` :(
+The installer will prompt you for the rest of the parameters. Tokens, secrets and passwords etc are of course required in a real production setting, but we have only shown the database parts here. **Notice**, leaving out `sentry_address` will cause a failure during the install, so a correct sentry address is required. **If you do get a failure like this you might have to delete var/cache (`rm -rf var/cache`)**. The rest however, can be left as default. 
 
-If the install crashes due to low memory you should create a swap file. This can be done with the following commands:
+Moreover, if the install crashes due to low memory you should create a swap file. This can be done with the following commands:
 ```bash
 fallocate -l 4G /swapfile
 chmod 600 /swapfile
 mkswap /swapfile
 swapon /swapfile
 ```
-
-(If composer times out increase the timeout duration: `export COMPOSER_PROCESS_TIMEOUT=3600`)
+Finally, if composer times out, increase the timeout duration: `export COMPOSER_PROCESS_TIMEOUT=3600`
 
 #### 5. Create the database schema
 `php app/console doctrine:schema:create --env=prod`
