@@ -2,6 +2,7 @@
 
 ### Prerequisites
 Ubuntu 16.04 or 18.04
+Note, the guide assumes you have root access. Slap on a couple `sudo`s on this bad boy if you run into permission issues.
 
 ### Install stuff
 
@@ -14,7 +15,7 @@ apt update && apt upgrade
 php (with extensions), git, node, mysql, nginx + some other deps
 ```bash
 curl -sL https://deb.nodesource.com/setup_11.x | sudo -E bash -
-sudo apt install -y php7.2-gd php7.2-mbstring php7.2-dom php7.2-fpm php7.2-cli php7.2-curl acl git nodejs build-essential unzip mysql-server mysql-client nginx
+apt install -y php7.2-gd php7.2-mbstring php7.2-dom php7.2-fpm php7.2-cli php7.2-curl acl git nodejs build-essential unzip mysql-server mysql-client nginx
 ```
 
 #### Configure MySQL
@@ -45,14 +46,14 @@ mysql> grant all privileges on vektorprogrammet.* to 'vektorprogrammet'@'%' with
 ```
 Note, this will set the password for the `vektorprogrammet` user to `password`. In a real prod setting, use a better password than this.
 
-### Clone the git repository
-`git clone https://github.com/vektorprogrammet/vektorprogrammet.git /var/www/vektorprogrammet`
-
 ### Set Up the Application
-#### 1. Go to project directory
-`cd /var/www/vektorprogrammet`
+#### 1. Create and enter project directory
+`mkdir -p /var/www/vektorprogrammet && cd /var/www/vektorprogrammet`
 
-#### 2. Install project dependencies and configure database and mail server
+#### 2. Clone the repository
+`git clone https://github.com/vektorprogrammet/vektorprogrammet.git .`
+
+#### 3. Install project dependencies and configure database and mail server
 `SYMFONY_ENV=prod php composer.phar install --no-dev --optimize-autoloader`
 
 Use the following configuration to set up the database properly:
@@ -76,19 +77,19 @@ swapon /swapfile
 ```
 Finally, if composer times out, increase the timeout duration: `export COMPOSER_PROCESS_TIMEOUT=3600`
 
-#### 3. Create the database schema
+#### 4. Create the database schema
 `php bin/console doctrine:schema:create --env=prod`
 
-#### 4. Install node dependencies
+#### 5. Install node dependencies
 `npm install`
 
-#### 5. Build static files
+#### 6. Build static files
 `npm run build:prod`
 
-#### 6. Clear cache
+#### 7. Clear cache
 `php bin/console cache:clear --env=prod --no-debug`
 
-#### 7. Transfer ownership to webserver user
+#### 8. Transfer ownership to webserver user
 `sudo chown www-data:www-data .`
 
 ### Configure nginx
