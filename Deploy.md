@@ -97,7 +97,7 @@ Finally, if composer times out, increase the timeout duration: `export COMPOSER_
 `sudo chown www-data:www-data .`
 
 ### Configure nginx
-Replace the contents of `etc/nginx/sites-available/default` with the config found [here](https://github.com/vektorprogrammet/vektorprogrammet/wiki/Nginx-Config-HTTP). Afterwards, restart nginx:
+Replace the contents of `/etc/nginx/sites-available/default` with the config found [here](https://github.com/vektorprogrammet/vektorprogrammet/wiki/Nginx-Config-HTTP). Afterwards, restart nginx:
 
 `sudo service nginx restart`
 
