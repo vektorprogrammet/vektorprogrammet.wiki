@@ -19,7 +19,7 @@ apt install -y php7.2-gd php7.2-mbstring php7.2-dom php7.2-fpm php7.2-cli php7.2
 ```
 
 #### Configure MySQL
-Edit the file /etc/mysql/my.conf and add the following lines at the bottom
+Edit the file /etc/mysql/my.cnf and add the following lines at the bottom
 ```
 [client]
 default-character-set = utf8mb4
