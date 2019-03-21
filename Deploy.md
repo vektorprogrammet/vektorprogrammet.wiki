@@ -32,6 +32,10 @@ character-set-client-handshake = FALSE
 character-set-server = utf8mb4
 collation-server = utf8mb4_unicode_ci
 ```
+Then restart the mysql service to use the new configuration.
+
+`service mysql restart`
+
 ### Create database user and database
 We now enter the MySQL shell as root. By default the password for root is empty string so run the following command followed by an enter:
 ```
