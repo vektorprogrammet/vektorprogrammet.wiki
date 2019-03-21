@@ -15,7 +15,7 @@ apt update && apt upgrade
 php (with extensions), git, node, mysql, nginx + some other deps
 ```bash
 curl -sL https://deb.nodesource.com/setup_11.x | sudo -E bash -
-apt install -y php7.2-gd php7.2-mbstring php7.2-dom php7.2-fpm php7.2-cli php7.2-curl acl git nodejs build-essential unzip mysql-server mysql-client nginx
+apt install -y php7.2-gd php7.2-mbstring php7.2-dom php7.2-fpm php7.2-cli php7.2-curl php7.2-sqlite3 acl git nodejs build-essential unzip mysql-server mysql-client nginx
 ```
 
 #### Configure MySQL
